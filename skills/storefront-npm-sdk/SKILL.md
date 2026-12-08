@@ -18,12 +18,18 @@ description: >-
 
 Published npm name: **`rahulbarahitestnpm`** (source: `npmPackage/testforslotaninpm/`).
 
+Install **`rahulbarahitestnpm@^0.1.5`** for new projects.
+
 Future branded name may be `@slotani/storefront`.
+
+**Booking UI:** SDK is data + hooks only.
+Follow **`booking-wizard-contract.md`** for step order and API wiring.
+Merchant **design** is fully custom (do not clone `/b/` or demo themes).
 
 ## Install and entries
 
 ```bash
-npm install rahulbarahitestnpm
+npm install rahulbarahitestnpm@^0.1.5
 ```
 
 | Import | Use for |
@@ -133,9 +139,33 @@ if (isSlotaniApiError(err)) {
 Show user-friendly copy in the UI.
 Guest booking endpoints are rate limited on the server.
 
+## Outlet public API shape (0.1.2+)
+
+Slotani returns **`GET /v1/outlets/:id/public`** as **`{ outlet: { sessionServices, sessionResources, … } }`**.
+
+**0.1.1 and below** treated the body as flat, so `useServices` / team hooks saw empty lists.
+
+**0.1.2+** unwraps in `normalizeOutletPublicResponse` (`src/normalize.ts`).
+
+Availability slots use **`slotTime`** on the wire; the client maps to **`start`** for booking UI.
+
+Use **`rahulbarahitestnpm@^0.1.5`** (includes **0.1.4** device id + outlet/slot normalization).
+
+**Guest booking:** stable UUID v4 **`x-slotani-device-id`** on every browser API call (SDK **0.1.4+** auto; or `deviceId` / `headers` on provider). Without it, verify returns `DEVICE_ID_REQUIRED`.
+
+**Staff:** `outletResourceId` or `serviceStaffAssignments[]` on send/verify — see `booking-wizard-contract.md`.
+
+## Guest confirmation on Slotani web
+
+After `verifyBooking`, use `bookingId` + `cancellationToken` from the response.
+
+- Full page: `{SLOTANI_WEB}/bookings/:bookingId/confirmation?cancellationToken=…`
+- Custom sites: set `NEXT_PUBLIC_SLOTANI_WEB_ORIGIN` (local dev usually `http://localhost:3000`, not the `:5001` API port).
+- Optional iframe modal on the merchant site; always offer "open in new tab" as fallback.
+
 ## What the package does **not** do (v0.1)
 
-- No prebuilt checkout UI (data layer only).
+- No prebuilt checkout UI (data layer only; see `booking-wizard-contract.md` for behavior you implement).
 - No business-wide services list endpoint (use per-outlet public).
 - No full weekly hours / holidays public API (partial outlet fields only).
 - No admin/owner APIs (never put JWT or API keys in the public site).
@@ -153,6 +183,7 @@ Guest booking endpoints are rate limited on the server.
 - Repo: https://github.com/rahulkumarthakur07/slotani-external-website
 - Prompt: https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
 - Playbook: https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
+- Booking contract: https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/booking-wizard-contract.md
 
 ## Do / don't
 

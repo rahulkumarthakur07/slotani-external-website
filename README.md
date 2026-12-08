@@ -33,15 +33,22 @@ My Slotani business is: https://slotani.com/b/himalaya-unisex
 ## npm SDK
 
 ```bash
-npm install rahulbarahitestnpm
+npm install rahulbarahitestnpm@^0.1.5
 ```
 
 https://www.npmjs.com/package/rahulbarahitestnpm
+
+## Booking wizard (all custom sites)
+
+**Behavior** (steps, APIs, staff, slots, OTP): [booking-wizard-contract.md](./booking-wizard-contract.md)
+
+**Design** is fully custom per merchant (do not clone Slotani `/b/` or demo themes unless asked).
 
 ## Skills in this repo
 
 - [skills/storefront-npm-sdk/SKILL.md](./skills/storefront-npm-sdk/SKILL.md)
 - [skills/slotani-custom-storefront-website/SKILL.md](./skills/slotani-custom-storefront-website/SKILL.md)
+- [skills/custom-storefront-booking-wizard/SKILL.md](./skills/custom-storefront-booking-wizard/SKILL.md)
 
 ## Sync with Slotani monorepo
 

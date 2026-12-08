@@ -20,7 +20,12 @@ Build my Slotani business website in Next.js.
 Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
 My business public slug is: <publicSlug>
 Use baseUrl: slotani.com
-Install npm package: rahulbarahitestnpm
+Install npm package: rahulbarahitestnpm@^0.1.5
+
+Booking flow (same rules for every site — your design can look completely different):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/booking-wizard-contract.md
+
+Please ask me for 2–3 reference websites for look and feel (not Slotani /b/ unless I want that).
 
 ---
 

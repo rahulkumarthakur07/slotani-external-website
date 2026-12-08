@@ -9,11 +9,14 @@ https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/ma
 Playbook:
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
 
+Booking wizard behavior (structure yes, design custom):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/booking-wizard-contract.md
+
 Skills:
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/storefront-npm-sdk/SKILL.md
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/slotani-custom-storefront-website/SKILL.md
 
-npm install rahulbarahitestnpm
+npm install rahulbarahitestnpm@^0.1.5
 https://www.npmjs.com/package/rahulbarahitestnpm
 
 baseUrl: slotani.com | https://qa.slotani.com | localhost:5001

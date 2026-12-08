@@ -26,8 +26,9 @@ Read the canonical prompt:
 2. Confirm **environment**: production `slotani.com` vs QA `qa.slotani.com` for `baseUrl`.
 3. Create **`SLOTANI-PROGRESS.md`** in the site repo (slug, brief, stack, current step).
 4. Install **`rahulbarahitestnpm`** and wrap the app with `SlotaniProvider`.
-5. Design from the merchant brief (ask for 2–3 reference sites).
+5. Design from the merchant brief (ask for 2–3 reference sites). **Design can be completely custom.**
 6. Do **not** copy Slotani's hosted `/b/...` layout unless they ask.
+7. Implement **guest booking** per `booking-wizard-contract.md` (structure), not per a single demo theme.
 7. Connect **Slotani MCP** (Profile → Integrations → AI assistants) for **store data changes**, not for runtime reads on the public site.
 8. Confirm with the merchant before bulk MCP changes (services, prices, gallery).
 
@@ -51,7 +52,7 @@ Common pattern:
 - `/team` from `useTeam` + outlet staff
 - `/reviews` from `useReviews`
 - `/locations` from `useOutlets`
-- `/book` wizard (outlet → service → staff → date → slots → guest OTP)
+- `/book` wizard — **behavior:** `booking-wizard-contract.md` (outlet → services → staff → time → guest → OTP → confirmed). **Visuals:** merchant references only.
 
 Slotani's **hosted** routes for reference only: `/b/:businessSlug`, `/b/:businessSlug/:outletSlug/book`.
 
