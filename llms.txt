@@ -17,12 +17,16 @@ https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/ma
 Full playbook:
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
 
+Booking wizard behavior (design custom):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/booking-wizard-contract.md
+
 Compact index:
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/llms-storefront.txt
 
 Skills:
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/storefront-npm-sdk/SKILL.md
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/slotani-custom-storefront-website/SKILL.md
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/custom-storefront-booking-wizard/SKILL.md
 
-npm:
+npm (use ^0.1.5):
 https://www.npmjs.com/package/rahulbarahitestnpm

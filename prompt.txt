@@ -20,6 +20,10 @@ https://cdn.jsdelivr.net/gh/rahulkumarthakur07/slotani-external-website@main/pro
 Skills (raw):
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/storefront-npm-sdk/SKILL.md
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/slotani-custom-storefront-website/SKILL.md
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/custom-storefront-booking-wizard/SKILL.md
+
+Booking wizard contract (raw):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/booking-wizard-contract.md
 
 Merchant copy-paste prompt (what humans send their agent):
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/merchant-prompt.txt
@@ -35,8 +39,13 @@ Start by reading:
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
 
 npm package:
-npm install rahulbarahitestnpm
+npm install rahulbarahitestnpm@^0.1.5
 https://www.npmjs.com/package/rahulbarahitestnpm
+
+Booking wizard (behavior for every custom site — design is yours):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/booking-wizard-contract.md
+Follow the step flow and API wiring there.
+Do not copy Slotani /b/ UI or demo storefront styling unless the merchant asks.
 
 Merchant prompt template (like Blanxer — give this to the agent):
 
@@ -71,7 +80,9 @@ POST /v1/outlets/:outletId/bookings/guest/verify
 
 Hard rules summary:
 - Public routes only on the website; no owner JWT.
+- Guest booking: follow booking-wizard-contract.md (outlet lock, services, team rules, show booked slots, OTP, device id header).
 - Do not reimplement booking or slot math; verify goes to Slotani.
+- Visual design: fully custom from merchant references; structure only from the contract.
 - Services/staff per outlet public card, not a single business-wide catalog API yet.
 - Staff id on wire: outletResourceId.
 - Browser needs CORS allowlist for merchant domain.

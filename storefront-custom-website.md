@@ -44,6 +44,11 @@ If the agent must **change** catalog, gallery, or policies in Slotani, make sure
 
 Design from the merchant's brief: ask for **2–3 reference sites or screenshots** first.
 > Do **not** copy their current Slotani-hosted `/b/...` pages unless they ask.
+> Do **not** reuse another merchant's demo storefront theme (e.g. Aarohi sample) as the default look.
+
+**Booking wizard:** follow the **behavior contract** (steps + APIs), not a fixed UI kit:
+> https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/booking-wizard-contract.md
+> Structure is fixed; **design is fully custom** (list, grid, colors, typography, full-screen, etc.).
 
 Keep **`SLOTANI-PROGRESS.md`** in the site's repo (slug, environment, brief, stack, routes, current step).
 > Read it first when a session continues without earlier chat history.
@@ -102,7 +107,7 @@ These rules match what the backend and SDK support today.
 **npm package (storefront data + guest booking):**
 
 ```bash
-npm install rahulbarahitestnpm
+npm install rahulbarahitestnpm@^0.1.5
 ```
 
 ```tsx
@@ -137,7 +142,7 @@ There is no separate `developers.slotani.com` quickstart site yet.
 3. Add `rahulbarahitestnpm`, provider, and a proof page with `useBusiness()`.
 4. Add gallery, contact, social, locations (`useOutlets`, `useLocation`, `useSocialLinks`).
 5. Pick default outlet; load `useOutletPublic`, `useServices`, `useTeam` / resources.
-6. Build book flow: date → `useAvailability` → guest name/email → `useGuestBooking` send/verify.
+6. Build book flow per **booking-wizard-contract.md**: branch → services → team (if any) → date/slots → guest → OTP → confirmed (optional Slotani confirmation link).
 7. Add reviews list via `useReviews`.
 8. SEO: metadata from `useBusiness` / server `getBusiness()`; link canonical booking to merchant preference.
 9. Deployment on merchant host (Vercel, Cloudflare, Netlify, etc.); file CORS request for production origin.
