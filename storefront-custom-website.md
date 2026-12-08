@@ -70,37 +70,42 @@ These rules match what the backend and SDK support today.
 > Slotani re-validates on verify.
 > Do not compute slots locally except for display formatting.
 
-4. **Configure host with `baseUrl`:** examples `slotani.com`, `https://qa.slotani.com`, `localhost:5001`.
+4. **CORS for the merchant's own domain:** the owner adds the storefront site URL in **Dashboard → Brand settings → Custom booking website** and turns **Allow bookings from this website** on.
+> Slotani then allows that site's **origin** on public API CORS (outlets, services, team, gallery images, guest booking send OTP + verify).
+> For local dev, use the full origin (for example `http://localhost:3001`).
+> This does not replace platform `FRONTEND_URL`; it adds per-business origins from the database.
+
+5. **Configure host with `baseUrl`:** examples `slotani.com`, `https://qa.slotani.com`, `localhost:5001`.
 > The SDK normalizes to `{origin}/api`.
 > Do not hardcode the merchant's **custom** domain as the API host unless you operate a deliberate reverse proxy documented with ops.
 
-5. **Business key is `publicSlug`:** `GET /v1/public/businesses/:slug`.
+6. **Business key is `publicSlug`:** `GET /v1/public/businesses/:slug`.
 
-6. **Services and staff are per outlet:** after you list outlets from the business payload, use `GET /v1/outlets/:outletId/public` for `sessionServices`, resources/staff lanes, and booking flags.
+7. **Services and staff are per outlet:** after you list outlets from the business payload, use `GET /v1/outlets/:outletId/public` for `sessionServices`, resources/staff lanes, and booking flags.
 > There is no separate public "all services for business" endpoint yet.
 
-7. **Reviews:** `POST /v1/public/businesses/:slug/reviews/search` with pagination in the body.
+8. **Reviews:** `POST /v1/public/businesses/:slug/reviews/search` with pagination in the body.
 > Leaving a new review requires a **participant** JWT on Slotani, not typical for anonymous custom sites unless you add Slotani participant login (usually out of scope).
 
-8. **Guest booking fields:** send **`outletResourceId`** for staff (the SDK maps legacy `sessionResourceId`).
+9. **Guest booking fields:** send **`outletResourceId`** for staff (the SDK maps legacy `sessionResourceId`).
 > OTP must be entered by the customer; do not log OTPs.
 
-9. **Do not invent data:** names, prices, duration, stock, and delivery/booking rules come only from API responses.
+10. **Do not invent data:** names, prices, duration, stock, and delivery/booking rules come only from API responses.
 
-10. **No secrets in the repo:** no `sk_` keys, MCP tokens, or gateway credentials in the public site.
+11. **No secrets in the repo:** no `sk_` keys, MCP tokens, or gateway credentials in the public site.
 > Never ask the merchant to paste an owner API key into the website env for visitors.
 
-11. **CORS:** browser calls from the merchant domain require that origin on the Slotani API allowlist.
+12. **CORS:** browser calls from the merchant domain require that origin on the Slotani API allowlist (merchant enables it in Brand settings — rule 4).
 > Plan this before production launch.
 
-12. **Optional attribution:** Slotani does not yet mandate a "Powered by Slotani" footer on custom sites (unlike some commerce platforms).
+13. **Optional attribution:** Slotani does not yet mandate a "Powered by Slotani" footer on custom sites (unlike some commerce platforms).
 > Be honest with the merchant if product later adds branding requirements.
 
-13. **Images:** use gallery and logo URLs from the API; optimize with `next/image` or equivalent; upload new marketing photos to Slotani via dashboard or MCP, not only into the site's `/public` folder, if they should appear in booking and admin.
+14. **Images:** use gallery and logo URLs from the API; optimize with `next/image` or equivalent; upload new marketing photos to Slotani via dashboard or MCP, not only into the site's `/public` folder, if they should appear in booking and admin.
 
-14. **Confirm with the merchant** before bulk MCP or dashboard changes (services, prices, staff, outlet visibility).
+15. **Confirm with the merchant** before bulk MCP or dashboard changes (services, prices, staff, outlet visibility).
 
-15. **Framework split (Next.js):** import `rahulbarahitestnpm` in Server Components; import `rahulbarahitestnpm/react` only in Client Components (`"use client"`).
+16. **Framework split (Next.js):** import `rahulbarahitestnpm` in Server Components; import `rahulbarahitestnpm/react` only in Client Components (`"use client"`).
 
 ## Install
 
@@ -145,8 +150,9 @@ There is no separate `developers.slotani.com` quickstart site yet.
 6. Build book flow per **booking-wizard-contract.md**: branch → services → team (if any) → date/slots → guest → OTP → confirmed (optional Slotani confirmation link).
 7. Add reviews list via `useReviews`.
 8. SEO: metadata from `useBusiness` / server `getBusiness()`; link canonical booking to merchant preference.
-9. Deployment on merchant host (Vercel, Cloudflare, Netlify, etc.); file CORS request for production origin.
-10. Smoke test guest booking on the target environment.
+9. Deployment on merchant host (Vercel, Cloudflare, Netlify, etc.).
+10. Merchant **visits Slotani → Brand settings → Custom booking website**, adds the live domain, turns **Allow bookings from this website** on, saves.
+11. Smoke test guest booking on the target environment.
 
 ### Store and theme
 

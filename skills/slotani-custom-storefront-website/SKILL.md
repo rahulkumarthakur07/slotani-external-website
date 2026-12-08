@@ -31,6 +31,7 @@ Read the canonical prompt:
 7. Implement **guest booking** per `booking-wizard-contract.md` (structure), not per a single demo theme.
 7. Connect **Slotani MCP** (Profile → Integrations → AI assistants) for **store data changes**, not for runtime reads on the public site.
 8. Confirm with the merchant before bulk MCP changes (services, prices, gallery).
+9. **Before calling the site "done":** merchant must **visit Slotani → Brand settings → Custom booking website**, add their **domain URL**, turn **Allow bookings from this website** on, and save (see `skills/custom-storefront-cors/SKILL.md`).
 
 ## Hard boundaries
 

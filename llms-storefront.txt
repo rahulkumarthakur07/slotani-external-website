@@ -15,6 +15,9 @@ https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/ma
 Skills:
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/storefront-npm-sdk/SKILL.md
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/slotani-custom-storefront-website/SKILL.md
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/custom-storefront-cors/SKILL.md
+
+After deploy: merchant adds domain in Slotani Brand settings (Custom booking website) so booking works.
 
 npm install rahulbarahitestnpm@^0.1.5
 https://www.npmjs.com/package/rahulbarahitestnpm

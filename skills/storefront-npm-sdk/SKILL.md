@@ -68,6 +68,16 @@ Env (any of these, same normalization):
 
 Helpers: `normalizeSlotaniBaseUrl`, `resolveApiBaseUrl`, `clientConfigFromEnv`.
 
+## CORS (custom domain)
+
+**Handoff when the site build is done:** ask the merchant to **visit Slotani → Dashboard → Brand settings → Custom booking website**, enter the **live domain** (site origin), turn **Allow bookings from this website** on, and save.
+Booking from the custom site does not work reliably until this step.
+
+- Backend caches active origins and merges them with env `FRONTEND_URL` CORS (`customStorefrontCorsService.ts` in Slotani backend).
+- If the browser blocks API calls with a CORS error, check that toggle and that the URL origin matches the live site (including port for localhost).
+- Do not ask merchants to paste origins into server `.env` for their own site; use brand settings instead.
+- Skill detail: `skills/custom-storefront-cors/SKILL.md`
+
 ## Business identifier
 
 - Use the business **`publicSlug`** (same as Slotani web paths under `/b/:businessSlug`).

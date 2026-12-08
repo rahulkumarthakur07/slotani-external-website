@@ -82,7 +82,7 @@ import { SlotaniProvider } from "rahulbarahitestnpm/react";
 1. What is your Slotani business link or **public slug**?
 2. Production (`slotani.com`) or QA (`qa.slotani.com`)?
 3. Single outlet or multiple — should the site pick a default branch?
-4. Where will you deploy (for CORS — custom domain must be allowed on Slotani API)?
+4. Where will you deploy? After the site is live, you must **visit Slotani → Brand settings → Custom booking website**, add that domain URL, and turn **Allow bookings from this website** on (otherwise booking may not work).
 5. Any reference websites for design (2–3 links)?
 
 ## Permanent links
