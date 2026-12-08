@@ -22,7 +22,7 @@ Read the canonical prompt:
 
 ## Quick start for agents
 
-1. Get **`publicSlug`** (example path on Slotani: `/b/<publicSlug>`).
+1. Get **`publicSlug`** from the merchant (or parse from `https://slotani.com/b/<publicSlug>`). See `merchant-prompt.txt`. Custom deploy domain is not the business id.
 2. Confirm **environment**: production `slotani.com` vs QA `qa.slotani.com` for `baseUrl`.
 3. Create **`SLOTANI-PROGRESS.md`** in the site repo (slug, brief, stack, current step).
 4. Install **`rahulbarahitestnpm`** and wrap the app with `SlotaniProvider`.

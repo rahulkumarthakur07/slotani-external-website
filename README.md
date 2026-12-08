@@ -13,9 +13,22 @@ Public materials for building a **merchant-owned website** connected to [Slotani
 | **LLM index** | https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/llms.txt |
 | **CDN (prompt)** | https://cdn.jsdelivr.net/gh/rahulkumarthakur07/slotani-external-website@main/prompt.txt |
 
-Merchant one-liner:
+Merchant copy-paste (Blanxer-style):
 
-> Build my Slotani business website on my domain. Slug is `<publicSlug>`. Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+```text
+Build my Slotani business website in Next.js and deploy it to my own hosting (Vercel, Cloudflare, Netlify, or similar).
+Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+My Slotani business is: himalaya-unisex
+Slotani API environment: baseUrl=slotani.com
+```
+
+Or paste a Slotani link instead of the slug:
+
+```text
+My Slotani business is: https://slotani.com/b/himalaya-unisex
+```
+
+**What you must provide:** `publicSlug` (see [merchant-prompt.txt](./merchant-prompt.txt) — [raw](https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/merchant-prompt.txt)).
 
 ## npm SDK
 

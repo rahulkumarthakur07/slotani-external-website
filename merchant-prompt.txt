@@ -1,0 +1,87 @@
+# Copy-paste prompt for merchants (give this to your AI agent)
+
+Build my Slotani business website in Next.js and deploy it to my own hosting (Vercel, Cloudflare, Netlify, or similar).
+
+Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+
+My Slotani business is identified as:
+<BUSINESS_IDENTIFIER>
+
+Slotani environment (API): <slotani.com OR qa.slotani.com OR leave default production>
+
+Optional — if I have more than one branch/outlet and want booking to default to one:
+<OUTLET_SLUG_OR_LEAVE_BLANK>
+
+---
+
+# Shorter version (if you already know your slug)
+
+Build my Slotani business website in Next.js.
+Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+My business public slug is: <publicSlug>
+Use baseUrl: slotani.com
+Install npm package: rahulbarahitestnpm
+
+---
+
+# What to put in <BUSINESS_IDENTIFIER>
+
+The npm package **`rahulbarahitestnpm`** needs your business **`publicSlug`**.
+This is Slotani's public id for your business (not your custom domain, not your login email).
+
+## Best options (pick one)
+
+| What the merchant gives | Example | What the agent uses |
+| --- | --- | --- |
+| **Public slug** (best) | `himalaya-unisex` | `business="himalaya-unisex"` on `SlotaniProvider` |
+| **Slotani business page URL** | `https://slotani.com/b/himalaya-unisex` | Slug = path after `/b/` → `himalaya-unisex` |
+| **Slotani outlet/book URL** | `https://slotani.com/b/himalaya-unisex/durbar-marg/book` | Business slug = first segment after `/b/`; optional default outlet slug = next segment |
+
+## Does NOT work as the only identifier
+
+| Wrong | Why |
+| --- | --- |
+| Custom website domain only (`www.mysalon.com`) | That is where you **deploy** the new site, not Slotani's business id |
+| Business name only ("Himalaya Unisex") | Names are not unique; API needs `publicSlug` |
+| Owner login phone/email | Private; never put on the public website |
+| API keys / passwords | Not used on public storefront sites |
+
+## How to find publicSlug
+
+1. Open the business on Slotani in the browser.
+2. Look at the URL: `/b/<publicSlug>` (and optionally `/b/<publicSlug>/<outletSlug>/...`).
+3. Or in Slotani dashboard → business profile / settings where the public link is shown.
+
+## What the agent configures in code
+
+```tsx
+import { SlotaniProvider } from "rahulbarahitestnpm/react";
+
+<SlotaniProvider business="<publicSlug>" baseUrl="slotani.com">
+  {children}
+</SlotaniProvider>
+```
+
+- **`business`** = `publicSlug` (required).
+- **`baseUrl`** = Slotani host (`slotani.com`, `qa.slotani.com`, or `localhost:5001` for local dev). SDK adds `https://` and `/api`.
+
+## Outlets (branches / sessions)
+
+- One API call loads the business: `GET /v1/public/businesses/:slug`.
+- **All bookable outlets** are in `activeSessions[]` (each has an `id` = `outletId` for booking APIs).
+- If the merchant only gives a **business slug**, the agent lists outlets from `useOutlets()` and picks one (or lets the customer choose).
+- If they give an **outlet slug** from the URL (`/b/business/outlet-slug`), match it to the right session when the public API exposes slug fields; otherwise use outlet `id` from `activeSessions`.
+
+## Optional follow-up questions for the agent to ask the merchant
+
+1. What is your Slotani business link or **public slug**?
+2. Production (`slotani.com`) or QA (`qa.slotani.com`)?
+3. Single outlet or multiple — should the site pick a default branch?
+4. Where will you deploy (for CORS — custom domain must be allowed on Slotani API)?
+5. Any reference websites for design (2–3 links)?
+
+## Permanent links
+
+- Agent instructions: https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+- Full playbook: https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
+- GitHub repo: https://github.com/rahulkumarthakur07/slotani-external-website

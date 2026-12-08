@@ -11,6 +11,9 @@ https://github.com/rahulkumarthakur07/slotani-external-website
 Agent prompt (fetch this first):
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
 
+Merchant copy-paste template (publicSlug / Slotani URL):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/merchant-prompt.txt
+
 Full playbook:
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
 

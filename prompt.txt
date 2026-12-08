@@ -21,6 +21,9 @@ Skills (raw):
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/storefront-npm-sdk/SKILL.md
 https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/slotani-custom-storefront-website/SKILL.md
 
+Merchant copy-paste prompt (what humans send their agent):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/merchant-prompt.txt
+
 ---
 
 SlotaniAPI: build a custom business website (Next.js, Vite, React) that reads Slotani public APIs and books through Slotani guest OTP.
@@ -35,12 +38,18 @@ npm package:
 npm install rahulbarahitestnpm
 https://www.npmjs.com/package/rahulbarahitestnpm
 
-Merchant prompt template:
+Merchant prompt template (like Blanxer — give this to the agent):
 
-Build my Slotani business website in Next.js (or Vite) on my own domain.
-Use my Slotani business slug <publicSlug>.
-Profile, services, team, reviews, and booking must come from Slotani.
-Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt and the storefront-custom-website.md playbook above.
+Build my Slotani business website in Next.js and deploy it to my own hosting (Vercel, Cloudflare, Netlify, or similar).
+Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+My Slotani business is: <publicSlug OR full Slotani URL https://slotani.com/b/<publicSlug>>
+Slotani API environment: baseUrl=slotani.com (or qa.slotani.com for staging).
+
+Required for npm `rahulbarahitestnpm`: business **publicSlug** (from `/b/<publicSlug>`). Not the custom domain. Not owner login.
+Optional: default outlet if multiple branches (from `/b/<publicSlug>/<outletSlug>` or pick from activeSessions).
+
+If the merchant only sends a link, extract publicSlug from the path after `/b/`.
+Then set SlotaniProvider business="<publicSlug>" baseUrl="slotani.com".
 
 Configure API host (SDK adds https and /api):
 baseUrl examples: slotani.com | https://qa.slotani.com | localhost:5001
