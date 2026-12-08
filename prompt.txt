@@ -92,7 +92,8 @@ Hard rules summary:
 When the custom site is complete, tell the merchant:
 Visit Slotani → Dashboard → Brand settings → Custom booking website.
 Add their live site URL (domain origin) and turn Allow bookings from this website on, then Save.
-Without this, booking from the custom domain may fail (CORS).
+Without this, guest booking OTP (POST …/bookings/guest and …/verify) may fail (CORS).
+Public reads (profile, services, team, gallery, slots, reviews) do not need this step.
 
 Progress file in the merchant site repo:
 SLOTANI-PROGRESS.md

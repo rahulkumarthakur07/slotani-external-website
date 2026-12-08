@@ -18,7 +18,8 @@ Tell the merchant this (in plain language):
 > Find **Custom booking website**.
 > Enter your **live website URL** (the domain where the new site runs, for example `https://book.yoursalon.com` or `http://localhost:3001` while testing).
 > Turn on **Allow bookings from this website** and **Save**.
-> Until you do this, booking and OTP from your custom site may fail with CORS errors in the browser.
+> Until you do this, **guest booking OTP** (`POST …/bookings/guest` and `…/verify`) may fail with CORS errors.
+> Profile, services, team, gallery, slots, and reviews can load without this step.
 
 **Story:** Rita’s agent finishes her Next.js site on `https://hairbyrita.com`.
 The site loads but Confirm booking shows a network error.
