@@ -1,0 +1,80 @@
+# SlotaniAPI — external website agent prompt
+
+Permanent hosted copy (use these URLs in any AI agent):
+
+GitHub repository:
+https://github.com/rahulkumarthakur07/slotani-external-website
+
+This prompt (raw text, fetch directly):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+
+Full playbook (raw markdown):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
+
+LLM index:
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/llms-storefront.txt
+
+CDN mirror (same files, cache-friendly):
+https://cdn.jsdelivr.net/gh/rahulkumarthakur07/slotani-external-website@main/prompt.txt
+
+Skills (raw):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/storefront-npm-sdk/SKILL.md
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/slotani-custom-storefront-website/SKILL.md
+
+---
+
+SlotaniAPI: build a custom business website (Next.js, Vite, React) that reads Slotani public APIs and books through Slotani guest OTP.
+Admin and data of record stay in Slotani.
+npm package: rahulbarahitestnpm.
+No owner API keys on the site.
+
+Start by reading:
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
+
+npm package:
+npm install rahulbarahitestnpm
+https://www.npmjs.com/package/rahulbarahitestnpm
+
+Merchant prompt template:
+
+Build my Slotani business website in Next.js (or Vite) on my own domain.
+Use my Slotani business slug <publicSlug>.
+Profile, services, team, reviews, and booking must come from Slotani.
+Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt and the storefront-custom-website.md playbook above.
+
+Configure API host (SDK adds https and /api):
+baseUrl examples: slotani.com | https://qa.slotani.com | localhost:5001
+Env: NEXT_PUBLIC_SLOTANI_BASE_URL | VITE_SLOTANI_BASE_URL | SLOTANI_BASE_URL
+
+React:
+import { SlotaniProvider, useBusiness, useServices, useAvailability, useGuestBooking } from "rahulbarahitestnpm/react"
+
+Server / no React:
+import { createSlotaniClient } from "rahulbarahitestnpm"
+
+Core public endpoints (prefix {baseUrl}/api):
+GET  /v1/public/businesses/:slug
+POST /v1/public/businesses/:slug/reviews/search
+GET  /v1/outlets/:outletId/public
+GET  /v1/outlets/:outletId/available-slots
+POST /v1/outlets/:outletId/bookings/guest
+POST /v1/outlets/:outletId/bookings/guest/verify
+
+Hard rules summary:
+- Public routes only on the website; no owner JWT.
+- Do not reimplement booking or slot math; verify goes to Slotani.
+- Services/staff per outlet public card, not a single business-wide catalog API yet.
+- Staff id on wire: outletResourceId.
+- Browser needs CORS allowlist for merchant domain.
+- Store changes via Slotani dashboard or MCP OAuth, not secrets in the site.
+
+Progress file in the merchant site repo:
+SLOTANI-PROGRESS.md
+
+MCP (operate business, OAuth):
+Slotani web → Profile → Integrations → AI assistants (OAuth).
+
+Hosted reference UI (do not copy unless asked):
+https://<slotani-host>/b/<publicSlug>
+
+Gaps (do not invent): weekly hours API, business-wide services list, storefront domain binding API — see npm package COMPATIBILITY on GitHub issues or Slotani monorepo npmPackage/testforslotaninpm/COMPATIBILITY.md when available.

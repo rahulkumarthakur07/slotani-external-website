@@ -1,0 +1,25 @@
+# Slotani external website — agent index
+
+> SlotaniAPI lets an AI agent build a custom website for a Slotani business.
+> Data and booking come from Slotani public APIs and the npm package rahulbarahitestnpm.
+
+## Canonical hosted URLs
+
+Repository:
+https://github.com/rahulkumarthakur07/slotani-external-website
+
+Agent prompt (fetch this first):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+
+Full playbook:
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
+
+Compact index:
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/llms-storefront.txt
+
+Skills:
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/storefront-npm-sdk/SKILL.md
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/slotani-custom-storefront-website/SKILL.md
+
+npm:
+https://www.npmjs.com/package/rahulbarahitestnpm

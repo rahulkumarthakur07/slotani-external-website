@@ -1,0 +1,36 @@
+# Slotani external website kit
+
+Public materials for building a **merchant-owned website** connected to [Slotani](https://slotani.com) (profile, services, reviews, guest booking).
+
+## For AI agents
+
+**Paste or fetch:**
+
+| Resource | URL |
+| --- | --- |
+| **Agent prompt** | https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt |
+| **Full playbook** | https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md |
+| **LLM index** | https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/llms.txt |
+| **CDN (prompt)** | https://cdn.jsdelivr.net/gh/rahulkumarthakur07/slotani-external-website@main/prompt.txt |
+
+Merchant one-liner:
+
+> Build my Slotani business website on my domain. Slug is `<publicSlug>`. Follow https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+
+## npm SDK
+
+```bash
+npm install rahulbarahitestnpm
+```
+
+https://www.npmjs.com/package/rahulbarahitestnpm
+
+## Skills in this repo
+
+- [skills/storefront-npm-sdk/SKILL.md](./skills/storefront-npm-sdk/SKILL.md)
+- [skills/slotani-custom-storefront-website/SKILL.md](./skills/slotani-custom-storefront-website/SKILL.md)
+
+## Sync with Slotani monorepo
+
+Canonical copy may also live under `Slotani/forExtwebsite/` in the main product repository.
+This GitHub repo is the **public** mirror for agents and merchants.

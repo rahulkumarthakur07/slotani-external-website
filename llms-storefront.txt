@@ -1,0 +1,20 @@
+# Slotani custom storefront — LLM index
+
+Hosted kit:
+https://github.com/rahulkumarthakur07/slotani-external-website
+
+Agent prompt (permanent raw URL):
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/prompt.txt
+
+Playbook:
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/storefront-custom-website.md
+
+Skills:
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/storefront-npm-sdk/SKILL.md
+https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/skills/slotani-custom-storefront-website/SKILL.md
+
+npm install rahulbarahitestnpm
+https://www.npmjs.com/package/rahulbarahitestnpm
+
+baseUrl: slotani.com | https://qa.slotani.com | localhost:5001
+publicSlug → /b/<publicSlug> on Slotani host
