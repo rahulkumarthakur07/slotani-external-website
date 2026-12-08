@@ -13,7 +13,7 @@ Public materials for building a **merchant-owned website** connected to [Slotani
 | **LLM index** | https://raw.githubusercontent.com/rahulkumarthakur07/slotani-external-website/main/llms.txt |
 | **CDN (prompt)** | https://cdn.jsdelivr.net/gh/rahulkumarthakur07/slotani-external-website@main/prompt.txt |
 
-Merchant copy-paste (Blanxer-style):
+Merchant copy-paste (Slotani-style):
 
 ```text
 Build my Slotani business website in Next.js and deploy it to my own hosting (Vercel, Cloudflare, Netlify, or similar).
